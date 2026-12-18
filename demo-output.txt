@@ -1,0 +1,36 @@
+=== 1. Inputs (all synthetic / supplied) ===
+practice data rows: 16   (inputs/practice-data_original.csv)
+Task 01 truth table rows: 16
+
+=== 2. Compile and simulate (testbench vs Task 02 design) ===
+wall-clock time for compile + simulate: 0.02 s
+
+=== 3. Result ===
+N01 fields parsed=4 (6 required) accepted=0
+N02 fields parsed=6 accepted=0
+==== Practice rows: 16 | checks: 57 | failures: 0 ====
+TESTBENCH STATUS: COMPLETE - ALL TESTS PASSED
+group           pass fail
+POWERUP            1    0
+COMBINATIONAL     16    0
+TASK01_TT         16    0
+REGISTERED        16    0
+VALIDATION         4    0
+RESET              4    0
+
+=== 4. Key row: practice case T08 (the only row with output 1) ===
+[COMBINATIONAL] COMB_T08 q_comb vs expected_output expected=1 observed=1 PASS
+[TASK01_TT] TT1_T08 q_comb vs Task 01 truth table expected=1 observed=1 PASS
+[REGISTERED] REG_T08 q_reg after clock edge vs expected_output expected=1 observed=1 PASS
+
+=== 5. Does the testbench really catch faults? Break the design on purpose ===
+fault injected: reset ignored in q_comb
+[COMBINATIONAL] COMB_T16 q_comb vs expected_output expected=0 observed=1 FAIL
+[TASK01_TT] TT1_T16 q_comb vs Task 01 truth table expected=0 observed=1 FAIL
+[RESET] R01 reset priority: q_comb=0 when reset=1 expected=0 observed=1 FAIL
+==== Practice rows: 16 | checks: 57 | failures: 3 ====
+TESTBENCH STATUS: FAILED
+
+=== 6. Timing artifacts ===
+20 rising edges; simulation ended at 234.0 ns
+see timing/waveform.png and timing/clock_edges.csv
